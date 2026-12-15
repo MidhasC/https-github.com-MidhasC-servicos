@@ -1,0 +1,349 @@
+/* Global styles - Theme, font, utilities, animations and global components */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* MIDHAS Design System: Petrol Teal primary #0E7C7B, Amber next-action #E8940A */
+    --background: 180 14% 97%; /* #F4F7F7 */
+    --foreground: 185 31% 13%; /* #16282A */
+
+    --card: 0 0% 100%;
+    --card-foreground: 185 31% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 185 31% 13%;
+
+    /* Primary: #0E7C7B (180, 80%, 27%) */
+    --primary: 180 80% 27%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary / Petrol tint */
+    --secondary: 180 25% 93%; /* #E6F2F2 */
+    --secondary-foreground: 180 80% 24%;
+
+    --muted: 180 15% 94%;
+    --muted-foreground: 185 10% 41%; /* #5E7072 */
+
+    --accent: 173 80% 40%; /* living teal #14B8A6 */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%; /* #D64545 */
+    --destructive-foreground: 0 0% 100%;
+
+    /* Amber next action: #E8940A (37, 92%, 48%) */
+    --amber-action: 37 92% 48%;
+    --amber-action-foreground: 0 0% 100%;
+
+    --border: 180 12% 90%; /* #E3EAEA */
+    --input: 180 12% 88%;
+    --ring: 173 80% 40%;
+
+    --radius: 0.5rem;
+
+    /* Deep Petrol Sidebar: #0B3838 -> #0E4B4A */
+    --sidebar-background: 180 67% 13%;
+    --sidebar-foreground: 180 20% 95%;
+    --sidebar-primary: 173 80% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 180 60% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 180 50% 18%;
+    --sidebar-ring: 173 80% 40%;
+
+    --chart-1: 180 80% 27%; /* Petrol */
+    --chart-2: 37 92% 48%; /* Amber */
+    --chart-3: 156 68% 37%; /* Green */
+    --chart-4: 210 63% 48%; /* Blue */
+    --chart-5: 260 48% 57%; /* Violet */
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 185 35% 8%; /* #0B1718 */
+    --foreground: 180 20% 95%;
+
+    --card: 185 30% 11%;
+    --card-foreground: 180 20% 95%;
+
+    --popover: 185 30% 11%;
+    --popover-foreground: 180 20% 95%;
+
+    --primary: 173 80% 40%;
+    --primary-foreground: 185 35% 8%;
+
+    --secondary: 185 25% 17%;
+    --secondary-foreground: 180 30% 90%;
+
+    --muted: 185 25% 17%;
+    --muted-foreground: 180 12% 65%;
+
+    --accent: 173 80% 40%;
+    --accent-foreground: 185 35% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --amber-action: 37 92% 52%;
+    --amber-action-foreground: 0 0% 100%;
+
+    --border: 185 22% 19%;
+    --input: 185 22% 22%;
+    --ring: 173 80% 45%;
+
+    --sidebar-background: 185 45% 7%;
+    --sidebar-foreground: 180 20% 95%;
+    --sidebar-primary: 173 80% 45%;
+    --sidebar-primary-foreground: 185 45% 7%;
+    --sidebar-accent: 185 30% 14%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 185 25% 15%;
+    --sidebar-ring: 173 80% 45%;
+
+    --chart-1: 173 80% 45%;
+    --chart-2: 37 92% 55%;
+    --chart-3: 156 68% 45%;
+    --chart-4: 210 63% 58%;
+    --chart-5: 260 48% 65%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  /* NEVER REMOVE THIS */
+  section[aria-label='Notifications alt+T'] {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+@layer utilities {
+  /* KEEP ALL THE ANIMATIONS CLASSES THAT ARE USED BELOW */
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in-down {
+    from {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out-up {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes fade-out-down {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-down {
+    from {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes spotlight {
+    from {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -40%) scale(1);
+    }
+  }
+
+  .animate-accordion-down {
+    animation: accordion-down 0.2s ease-out;
+  }
+
+  .animate-accordion-up {
+    animation: accordion-up 0.2s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .animate-fade-out {
+    animation: fade-out 0.5s ease-out;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out;
+  }
+
+  .animate-fade-in-down {
+    animation: fade-in-down 0.6s ease-out;
+  }
+
+  .animate-fade-out-up {
+    animation: fade-out-up 0.6s ease-out;
+  }
+
+  .animate-fade-out-down {
+    animation: fade-out-down 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out;
+  }
+
+  .animate-slide-down {
+    animation: slide-down 0.6s ease-out;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-spotlight {
+    animation: spotlight 2s ease forwards;
+  }
+
+  .tnum {
+    font-feature-settings: 'tnum';
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes checkmark-draw {
+    0% {
+      stroke-dashoffset: 48;
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-checkmark {
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    animation: checkmark-draw 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-spin {
+    animation-duration: 1.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+}

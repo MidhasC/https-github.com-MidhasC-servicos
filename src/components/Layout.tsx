@@ -584,7 +584,7 @@ export default function Layout() {
                     Configurações
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => navigate('/')} className="text-destructive">
+                  <DropdownMenuItem onClick={() => navigate('/login')} className="text-destructive">
                     <LogOut className="w-3.5 h-3.5 mr-2" />
                     Sair do Sistema
                   </DropdownMenuItem>
@@ -727,7 +727,7 @@ export default function Layout() {
               size="sm"
               onClick={() => {
                 setMobileDrawerOpen(false)
-                navigate('/')
+                navigate('/login')
               }}
               className="w-full text-xs text-white border-white/20 bg-transparent hover:bg-white/10"
             >

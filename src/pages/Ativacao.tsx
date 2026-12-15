@@ -146,7 +146,7 @@ export default function Ativacao() {
                   </Button>
 
                   <div className="text-center pt-2">
-                    <Link to="/" className="text-xs text-muted-foreground hover:text-primary">
+                    <Link to="/login" className="text-xs text-muted-foreground hover:text-primary">
                       Já possui conta ativada? Voltar ao login
                     </Link>
                   </div>

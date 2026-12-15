@@ -5,6 +5,7 @@ import { ScreenHelpProvider } from '@/contexts/ScreenHelpContext'
 
 import Layout from '@/components/Layout'
 import Index from '@/pages/Index'
+import Site from '@/pages/Site'
 import Ativacao from '@/pages/Ativacao'
 import Empresas from '@/pages/Empresas'
 import Inicio from '@/pages/Inicio'
@@ -37,8 +38,11 @@ export default function App() {
       <ScreenHelpProvider>
         <BrowserRouter>
           <Routes>
-            {/* Public Entry & Onboarding Routes */}
-            <Route path="/" element={<Index />} />
+            {/* Public marketing site (midhasgestao.com.br) */}
+            <Route path="/" element={<Site />} />
+
+            {/* Login do sistema e rotas públicas de entrada */}
+            <Route path="/login" element={<Index />} />
             <Route path="/ativacao" element={<Ativacao />} />
             <Route path="/empresas" element={<Empresas />} />
 

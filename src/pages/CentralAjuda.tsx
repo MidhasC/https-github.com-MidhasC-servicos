@@ -136,8 +136,13 @@ function ArtigoDetalhe({ artigo, onVoltar }: { artigo: AjudaArtigo; onVoltar: ()
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             Como confirmar o resultado
           </h2>
-          <p className="mt-1 text-sm leading-relaxed text-foreground">{artigo.comoConfirmar}</p>
+          <p className="mt-1 text-sm leading-relaxed text-foreground">{artigo.confirmacao}</p>
         </section>
+
+        <p className="border-t border-border pt-3 text-xs text-muted-foreground">
+          Fonte do conteúdo: guia MIDHAS, revisão <strong>bf86de6</strong> (ramo{' '}
+          <code className="rounded bg-muted px-1 py-0.5">revisao/guia-ajuda</code>).
+        </p>
       </div>
     </article>
   )
@@ -215,9 +220,9 @@ export default function CentralAjuda() {
               Como podemos ajudar você hoje?
             </h1>
             <p className="max-w-2xl text-base text-teal-100">
-              Procure pelo tema que você precisa — por exemplo: OFX, planilha, comprovante ou XML —
-              ou navegue pelas categorias abaixo. Todo o passo a passo usa os mesmos nomes de menus
-              e botões que você vê no sistema.
+              Procure pelo tema que você precisa — por exemplo: OFX, planilha, comprovante, XML ou
+              backup — ou navegue pelas categorias abaixo. Todo o passo a passo usa os mesmos nomes
+              de menus e botões que você vê no sistema.
             </p>
             <form role="search" onSubmit={(e) => e.preventDefault()} className="relative max-w-2xl">
               <Search
@@ -235,7 +240,7 @@ export default function CentralAjuda() {
                   setTermo(e.target.value)
                   setArtigoAbertoId(null)
                 }}
-                placeholder='Buscar por "OFX", "planilha", "comprovante", "XML"…'
+                placeholder='Buscar por "OFX", "planilha", "XML", "backup"…'
                 className="h-12 rounded-full border-white/30 bg-white/95 pl-10 pr-4 text-foreground shadow-lg focus-visible:ring-2 focus-visible:ring-[#E8940A]"
               />
             </form>
@@ -255,8 +260,8 @@ export default function CentralAjuda() {
               {resultados.length === 0 ? (
                 <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
                   Tente outro termo — por exemplo: <strong>OFX</strong>, <strong>planilha</strong>,{' '}
-                  <strong>comprovante</strong>, <strong>XML</strong>, <strong>monitor</strong>,{' '}
-                  <strong>fechamento</strong> — ou navegue pelas categorias abaixo.
+                  <strong>XML</strong>, <strong>backup</strong>, <strong>monitor</strong>,{' '}
+                  <strong>conciliação</strong> — ou navegue pelas categorias abaixo.
                 </div>
               ) : (
                 <ul role="list" className="space-y-3">
@@ -268,7 +273,7 @@ export default function CentralAjuda() {
             </section>
           ) : (
             <div className="space-y-10">
-              {/* Artigo em destaque: os três momentos do comprovante */}
+              {/* Artigo em destaque: os três momentos do documento */}
               {destaque && (
                 <section
                   aria-labelledby="destaque-titulo"
@@ -276,15 +281,15 @@ export default function CentralAjuda() {
                 >
                   <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#B36F00] dark:text-amber-300">
                     <Star className="h-4 w-4" aria-hidden="true" />
-                    Entenda de uma vez: os três momentos do comprovante
+                    Entenda de uma vez: os três momentos do documento
                   </p>
                   <h2 id="destaque-titulo" className="text-xl font-black tracking-tight">
                     {destaque.titulo}
                   </h2>
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-foreground">
-                    Receber um comprovante, salvar a conferência e efetivar o lançamento são
-                    momentos diferentes — e é o Monitor de Lançamentos que separa um do outro. Só o
-                    terceiro momento gera valor no caixa.
+                    A equipe envia, a conferência é salva e o lançamento é efetivado — são momentos
+                    diferentes, e é o Monitor de Lançamentos que separa um do outro. Só o último
+                    gera valor no caixa.
                   </p>
                   <Button
                     onClick={() => setArtigoAbertoId(destaque.id)}
@@ -320,9 +325,7 @@ export default function CentralAjuda() {
                       </div>
                       {artigos.length === 0 ? (
                         <p className="rounded-lg border border-dashed border-border bg-muted/40 p-4 text-sm text-muted-foreground">
-                          Nenhum artigo publicado nesta categoria ainda. As instruções de backup e
-                          recuperação constam na lista de pendências da entrega (aguardando
-                          confirmação na versão distribuída).
+                          Nenhum artigo publicado nesta categoria ainda.
                         </p>
                       ) : (
                         <ul role="list" className="grid gap-3 sm:grid-cols-2">
@@ -340,7 +343,7 @@ export default function CentralAjuda() {
                 })}
               </section>
 
-              {/* Pendências da entrega (fora do escopo público confirmado) */}
+              {/* Pendências de confirmação (fora desta página) */}
               <section
                 aria-labelledby="pendencias-titulo"
                 className="rounded-2xl border border-border bg-muted/40 p-6"
@@ -353,39 +356,31 @@ export default function CentralAjuda() {
                   Pendências de confirmação (fora desta página)
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Os itens abaixo aparecem no guia de ajuda (revisão <strong>bf86de6</strong>, ramo{' '}
-                  <code className="rounded bg-muted px-1 py-0.5 text-xs">revisao/guia-ajuda</code>),
-                  mas dependem de confirmação nas telas da versão distribuída (gestao.html,
-                  cadastros.html, index.html, web/src/app/e/page.tsx — repositório MidhasC/servicos,
-                  inacessível nesta entrega) e por isso NÃO foram publicados como instrução passo a
-                  passo:
+                  Todos os artigos desta Central de Ajuda foram escritos a partir do guia MIDHAS,
+                  revisão <strong>bf86de6</strong> (ramo{' '}
+                  <code className="rounded bg-muted px-1 py-0.5 text-xs">revisao/guia-ajuda</code>
+                  ), que passou a ser a fonte oficial do conteúdo. As pendências anteriores sobre
+                  leitura de XML e backup foram resolvidas por essa revisão. Restam apenas os itens
+                  abaixo, que dependem de conferência nas telas da versão distribuída (repositório
+                  MidhasC/servicos, inacessível nesta entrega):
                 </p>
                 <Accordion type="single" collapsible className="mt-4">
                   <AccordionItem value="p1">
                     <AccordionTrigger className="text-sm font-semibold">
-                      1. Orientação sobre leitura de XML de documentos fiscais
+                      1. Confirmação dos nomes de menus e botões na versão distribuída
                     </AccordionTrigger>
                     <AccordionContent className="text-sm text-muted-foreground">
-                      A política de até onde o sistema lê o XML e a orientação de consulta de
-                      situação nos portais oficiais (Receita Federal / SEFAZ) deve ser reproduzida
-                      com as palavras exatas do guia. Enquanto o guia não é reapresentado, a seção
-                      "XML de documentos fiscais" da categoria "Envio e conferência de documentos"
-                      registra o tema sem publicar a política reescrita.
+                      O guia cita caminhos como "Arquivo → Importar → Extrato Bancário",
+                      "Lançamentos → Financeiro → Conciliação bancária" e "Arquivo → Backup → Fazer
+                      Backup". Esses nomes foram transcritos exatamente como estão no guia, mas a
+                      conferência contra as telas reais da versão distribuída (gestao.html,
+                      cadastros.html, index.html, web/src/app/e/page.tsx — repositório
+                      MidhasC/servicos, inacessível) fica como tarefa de validação.
                     </AccordionContent>
                   </AccordionItem>
                   <AccordionItem value="p2">
                     <AccordionTrigger className="text-sm font-semibold">
-                      2. Backup e recuperação — categoria sem artigo
-                    </AccordionTrigger>
-                    <AccordionContent className="text-sm text-muted-foreground">
-                      Nenhuma instrução de backup/recuperação existe no código desta revisão e o
-                      guia (única fonte autorizada para o tema) não pôde ser consultado. A categoria
-                      foi mantida vazia com aviso visível.
-                    </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="p3">
-                    <AccordionTrigger className="text-sm font-semibold">
-                      3. Revisão do guia não publicada no GitHub
+                      2. Revisão do guia não publicada no GitHub
                     </AccordionTrigger>
                     <AccordionContent className="text-sm text-muted-foreground">
                       O commit <code className="rounded bg-muted px-1 py-0.5 text-xs">bf86de6</code>{' '}
@@ -393,8 +388,8 @@ export default function CentralAjuda() {
                       <code className="rounded bg-muted px-1 py-0.5 text-xs">
                         revisao/guia-ajuda
                       </code>{' '}
-                      (não publicado). A conferência dos nomes de menus/botões citados no guia
-                      contra as telas reais da versão distribuída fica como tarefa de validação.
+                      (não publicado). Quem for conferir o texto original precisa do ramo local, não
+                      do GitHub.
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
@@ -437,7 +432,7 @@ export default function CentralAjuda() {
               <li>
                 <Link
                   to="/login"
-                  className="rounded underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="rounded underline underline-offset-4 hover:text-white focus-visible:ring-2 focus-visible:ring-white"
                 >
                   Entrar no sistema
                 </Link>
@@ -445,7 +440,7 @@ export default function CentralAjuda() {
               <li>
                 <Link
                   to="/sistema/ajuda"
-                  className="rounded underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="rounded underline underline-offset-4 hover:text-white focus-visible:ring-2 focus-visible:ring-white"
                 >
                   Ajuda interna (logado)
                 </Link>

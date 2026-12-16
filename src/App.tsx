@@ -6,6 +6,7 @@ import { ScreenHelpProvider } from '@/contexts/ScreenHelpContext'
 import Layout from '@/components/Layout'
 import Index from '@/pages/Index'
 import Site from '@/pages/Site'
+import CentralAjuda from '@/pages/CentralAjuda'
 import Ativacao from '@/pages/Ativacao'
 import Empresas from '@/pages/Empresas'
 import Inicio from '@/pages/Inicio'
@@ -40,6 +41,9 @@ export default function App() {
           <Routes>
             {/* Public marketing site (midhasgestao.com.br) */}
             <Route path="/" element={<Site />} />
+
+            {/* Central de Ajuda pública (conteúdo estático do guia) */}
+            <Route path="/ajuda" element={<Ajuda />} />
 
             {/* Login do sistema e rotas públicas de entrada */}
             <Route path="/login" element={<Index />} />
@@ -90,7 +94,7 @@ export default function App() {
               <Route path="/minha-conta" element={<MinhaContaCorrente />} />
 
               {/* Support & System Setup */}
-              <Route path="/ajuda" element={<Ajuda />} />
+              <Route path="/sistema/ajuda" element={<Ajuda />} />
               <Route path="/configuracoes" element={<Configuracoes />} />
             </Route>
 

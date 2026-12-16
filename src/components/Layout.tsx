@@ -134,8 +134,8 @@ export default function Layout() {
       crumbs.push({ label: 'Relatórios Gerenciais', to: '/relatorios' })
     } else if (parts[0] === 'fechamento') {
       crumbs.push({ label: 'Fechamento Contábil', to: '/fechamento' })
-    } else if (parts[0] === 'ajuda') {
-      crumbs.push({ label: 'Central de Ajuda', to: '/ajuda' })
+    } else if (parts[0] === 'sistema') {
+      crumbs.push({ label: 'Central de Ajuda', to: '/sistema/ajuda' })
     } else if (parts[0] === 'configuracoes') {
       crumbs.push({ label: 'Configurações', to: '/configuracoes' })
     } else if (parts[0] === 'enviar-comprovante') {
@@ -351,7 +351,7 @@ export default function Layout() {
           {/* Bottom Utilities: Ajuda, Config, Instalador */}
           <div className="p-2 border-t border-[#0E4B4A]/80 bg-[#092B2B]/60 space-y-0.5">
             {renderSidebarItem(
-              { label: 'Central de Ajuda', to: '/ajuda', icon: HelpCircle },
+              { label: 'Central de Ajuda', to: '/sistema/ajuda', icon: HelpCircle },
               collapsed,
             )}
             {renderSidebarItem(
@@ -801,7 +801,7 @@ export default function Layout() {
               <span className="text-[10px] text-muted-foreground">Contador</span>
             </Link>
             <Link
-              to="/ajuda"
+              to="/sistema/ajuda"
               onClick={() => setMobileMaisOpen(false)}
               className="flex flex-col items-center text-center p-3 rounded-lg border bg-card hover:bg-muted"
             >
@@ -890,7 +890,7 @@ export default function Layout() {
                 size="sm"
                 onClick={() => {
                   setIsHelpDrawerOpen(false)
-                  navigate('/ajuda')
+                  navigate('/sistema/ajuda')
                 }}
                 className="w-full text-xs"
               >

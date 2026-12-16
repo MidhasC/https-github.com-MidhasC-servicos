@@ -34,6 +34,14 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link
+                to="/ajuda"
+                className="rounded underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                Ajuda
+              </Link>
+            </li>
+            <li>
               <a
                 href="#modulos"
                 className="rounded underline underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"

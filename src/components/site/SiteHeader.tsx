@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { href: '#como-funciona', label: 'Como funciona' },
   { href: '#contato', label: 'Contato' },
   { href: '#faq', label: 'Dúvidas' },
+  { href: '/ajuda', label: 'Ajuda' },
 ]
 
 export function SiteHeader() {
@@ -40,12 +41,21 @@ export function SiteHeader() {
         <ul role="list" className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 py-2 text-sm">
           {NAV_ITEMS.map((item) => (
             <li key={item.href} className="shrink-0">
-              <a
-                href={item.href}
-                className="block rounded-md px-3 py-1.5 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {item.label}
-              </a>
+              {item.href.startsWith('/') ? (
+                <Link
+                  to={item.href}
+                  className="block rounded-md px-3 py-1.5 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  href={item.href}
+                  className="block rounded-md px-3 py-1.5 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {item.label}
+                </a>
+              )}
             </li>
           ))}
         </ul>

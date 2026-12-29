@@ -156,11 +156,15 @@ export default function Layout() {
     navigate(`/monitor?q=${encodeURIComponent(searchQuery.trim())}`)
   }
 
+  // Grupos do menu conforme o ramo projeto/prontidao-clientes (docs/REVISAO-TELAS-MENU.md)
   const navGroups = [
     {
-      group: 'Visão Geral',
+      group: 'Início',
+      items: [{ label: 'Início', to: '/inicio', icon: LayoutDashboard }],
+    },
+    {
+      group: 'Monitor de Lançamentos',
       items: [
-        { label: 'Início', to: '/inicio', icon: LayoutDashboard },
         {
           label: 'Monitor de Lançamentos',
           to: '/monitor',
@@ -171,38 +175,46 @@ export default function Layout() {
       ],
     },
     {
-      group: 'Financeiro',
+      group: 'Lançamentos',
       items: [
         { label: 'Visão Geral Financeira', to: '/financeiro', icon: DollarSign },
         { label: 'Movimentação Financeira', to: '/financeiro/movimentacao', icon: TrendingUp },
+        { label: 'Conciliação bancária', to: '/financeiro/extratos', icon: RefreshCw },
         { label: 'Contas a Pagar', to: '/financeiro/contas-a-pagar', icon: Receipt },
         { label: 'Contas a Receber', to: '/financeiro/contas-a-receber', icon: FileCheck2 },
-        { label: 'Extratos e Conciliação', to: '/financeiro/extratos', icon: RefreshCw },
         { label: 'Recorrências', to: '/financeiro/recorrencias', icon: RefreshCw },
-        { label: 'Importar Planilha', to: '/financeiro/importar', icon: FileSpreadsheet },
+        { label: 'Viagens', to: '/operacao/viagens', icon: MapPin },
+        { label: 'Orçamento', to: '/operacao/orcamentos', icon: FileText },
+        { label: 'Ordem de Serviço', to: '/operacao/ordens-servico', icon: Wrench },
+        { label: 'Pedidos de Venda', to: '/operacao/pedidos', icon: ShoppingCart },
+        { label: 'Contratos Fixos', to: '/operacao/contratos', icon: ScrollText },
+        { label: 'Fretes Avulsos', to: '/operacao/fretes', icon: Truck },
       ],
     },
     {
-      group: 'Operação',
+      group: 'Cadastros',
       items: [
         { label: 'Cadastros Gerais', to: '/operacao/cadastros', icon: Users },
-        { label: 'Itens e Serviços', to: '/operacao/itens-servicos', icon: Package },
-        { label: 'Orçamentos', to: '/operacao/orcamentos', icon: FileText },
-        { label: 'Ordens de Serviço', to: '/operacao/ordens-servico', icon: Wrench },
-        { label: 'Pedidos', to: '/operacao/pedidos', icon: ShoppingCart },
-        { label: 'Contratos', to: '/operacao/contratos', icon: ScrollText },
-        { label: 'Fretes', to: '/operacao/fretes', icon: Truck },
-        { label: 'Viagens & Frota', to: '/operacao/viagens', icon: MapPin },
+        { label: 'Produtos e Serviços', to: '/operacao/itens-servicos', icon: Package },
       ],
     },
     {
-      group: 'Controladoria & Campo',
+      group: 'Relatórios',
       items: [
         { label: 'Relatórios Gerenciais', to: '/relatorios', icon: BarChart3 },
         { label: 'Fechamento Contábil', to: '/fechamento', icon: CheckCheck },
+      ],
+    },
+    {
+      group: 'Controles',
+      items: [
         { label: 'Enviar Comprovante (Campo)', to: '/enviar-comprovante', icon: Send },
         { label: 'Meus Documentos (Campo)', to: '/meus-documentos', icon: FileCheck2 },
       ],
+    },
+    {
+      group: 'Arquivo',
+      items: [{ label: 'Importar Planilha', to: '/financeiro/importar', icon: FileSpreadsheet }],
     },
   ]
 
@@ -214,8 +226,8 @@ export default function Layout() {
       icon: Inbox,
       badge: pendingMonitorCount > 0 ? pendingMonitorCount : undefined,
     },
-    { label: 'Financeiro', to: '/financeiro', icon: DollarSign },
-    { label: 'Operação', to: '/operacao/ordens-servico', icon: Truck },
+    { label: 'Lançamentos', to: '/financeiro', icon: DollarSign },
+    { label: 'Cadastros', to: '/operacao/cadastros', icon: Users },
     { label: 'Enviar', to: '/enviar-comprovante', icon: Send, highlight: true },
   ]
 
@@ -277,7 +289,7 @@ export default function Layout() {
   }
 
   return (
-    <div className="min-h-dvh flex flex-col bg-background text-foreground">
+    <div className="h-dvh overflow-hidden flex flex-col bg-background text-foreground">
       {/* Skip Link for Accessibility */}
       <a
         href="#main-content"
@@ -366,7 +378,7 @@ export default function Layout() {
         </aside>
 
         {/* MAIN BODY (HEADER + CONTENT + FOOTER) */}
-        <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+        <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
           {/* HEADER */}
           <header className="sticky top-0 z-20 h-16 bg-card/95 backdrop-blur border-b border-border px-4 flex items-center justify-between gap-3">
             {/* Mobile hamburger */}
@@ -598,13 +610,13 @@ export default function Layout() {
             id="main-content"
             ref={mainRef}
             tabIndex={-1}
-            className="flex-1 flex flex-col focus:outline-none p-3 sm:p-6 pb-20 md:pb-6"
+            className="flex-1 min-h-0 overflow-y-auto flex flex-col focus:outline-none p-3 sm:p-4 pb-20 md:pb-4"
           >
             <Outlet />
           </main>
 
           {/* FOOTER */}
-          <footer className="border-t border-border bg-card/60 px-6 py-3 text-xs text-muted-foreground flex flex-col sm:flex-row items-center justify-between gap-2">
+          <footer className="shrink-0 border-t border-border bg-card/60 px-6 py-2 text-xs text-muted-foreground flex flex-col sm:flex-row items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="font-extrabold text-[#0E7C7B]">MIDHAS</span>
               <span>— Gestão Operacional e Financeira</span>

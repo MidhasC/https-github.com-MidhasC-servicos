@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
   Select,
   SelectContent,
@@ -128,7 +129,7 @@ export default function Movimentacao() {
   }
 
   return (
-    <div className="space-y-4 max-w-7xl mx-auto">
+    <div className="flex flex-col gap-3 h-full min-h-0 w-full max-w-7xl mx-auto">
       {/* Title */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
@@ -153,7 +154,7 @@ export default function Movimentacao() {
       </div>
 
       {/* Summary Mini Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 shrink-0">
         <Card className="border-border p-3 flex items-center justify-between">
           <div>
             <span className="text-xs text-muted-foreground">Total de Receitas (filtrado)</span>
@@ -198,12 +199,13 @@ export default function Movimentacao() {
       </div>
 
       {/* Filter Bar */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-lg bg-card border border-border">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-lg bg-card border border-border shrink-0">
         <div className="relative sm:col-span-2">
           <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
+            maxLength={80}
             placeholder="Buscar por descrição, categoria ou conta bancária…"
             className="pl-9 text-xs h-9"
           />
@@ -224,8 +226,8 @@ export default function Movimentacao() {
       </div>
 
       {/* Table */}
-      <Card className="border-border overflow-hidden">
-        <div className="overflow-x-auto">
+      <Card className="border-border overflow-hidden flex-1 min-h-0 flex flex-col">
+        <div className="flex-1 min-h-0 overflow-auto">
           <Table>
             <TableHeader className="bg-muted/50">
               <TableRow>
@@ -303,103 +305,124 @@ export default function Movimentacao() {
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleCreateMov} className="space-y-3.5 py-2">
-            <div className="grid grid-cols-2 gap-2">
-              <Button
-                type="button"
-                variant={tipo === 'despesa' ? 'default' : 'outline'}
-                onClick={() => setTipo('despesa')}
-                className={`text-xs h-9 ${
-                  tipo === 'despesa' ? 'bg-rose-600 hover:bg-rose-700 text-white' : ''
-                }`}
-              >
-                Despesa (-)
-              </Button>
-              <Button
-                type="button"
-                variant={tipo === 'receita' ? 'default' : 'outline'}
-                onClick={() => setTipo('receita')}
-                className={`text-xs h-9 ${
-                  tipo === 'receita' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : ''
-                }`}
-              >
-                Receita (+)
-              </Button>
-            </div>
+          <form onSubmit={handleCreateMov} className="space-y-3 py-1">
+            <Tabs defaultValue="valor">
+              <TabsList className="grid w-full grid-cols-2 h-9">
+                <TabsTrigger value="valor" className="text-xs">
+                  1. Valor e data
+                </TabsTrigger>
+                <TabsTrigger value="classificacao" className="text-xs">
+                  2. Classificação
+                </TabsTrigger>
+              </TabsList>
 
-            <div className="space-y-1">
-              <Label htmlFor="desc" className="text-xs font-semibold">
-                Descrição do Lançamento <span className="text-destructive">*</span>
-              </Label>
-              <Input
-                id="desc"
-                value={desc}
-                onChange={(e) => setDesc(e.target.value)}
-                placeholder="ex: Abastecimento caminhão placa BDX-4G90"
-                className="text-xs"
-              />
-            </div>
+              <TabsContent value="valor" className="space-y-3 pt-3 mt-0">
+                <div className="grid grid-cols-2 gap-2">
+                  <Button
+                    type="button"
+                    variant={tipo === 'despesa' ? 'default' : 'outline'}
+                    onClick={() => setTipo('despesa')}
+                    className={`text-xs h-9 ${
+                      tipo === 'despesa' ? 'bg-rose-600 hover:bg-rose-700 text-white' : ''
+                    }`}
+                  >
+                    Despesa (-)
+                  </Button>
+                  <Button
+                    type="button"
+                    variant={tipo === 'receita' ? 'default' : 'outline'}
+                    onClick={() => setTipo('receita')}
+                    className={`text-xs h-9 ${
+                      tipo === 'receita' ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : ''
+                    }`}
+                  >
+                    Receita (+)
+                  </Button>
+                </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="space-y-1">
-                <Label htmlFor="valor" className="text-xs font-semibold">
-                  Valor (R$) <span className="text-destructive">*</span>
-                </Label>
-                <Input
-                  id="valor"
-                  type="text"
-                  inputMode="decimal"
-                  value={valorStr}
-                  onChange={(e) => setValorStr(e.target.value)}
-                  placeholder="0,00"
-                  className="text-xs font-bold"
-                />
-              </div>
+                <div className="space-y-1">
+                  <Label htmlFor="desc" className="text-xs font-semibold">
+                    Descrição do Lançamento <span className="text-destructive">*</span>
+                  </Label>
+                  <Input
+                    id="desc"
+                    value={desc}
+                    maxLength={120}
+                    onChange={(e) => setDesc(e.target.value)}
+                    placeholder="ex: Abastecimento caminhão placa BDX-4G90"
+                    className="text-xs"
+                  />
+                  <p className="text-[10px] text-muted-foreground text-right tnum">
+                    {desc.length}/120
+                  </p>
+                </div>
 
-              <div className="space-y-1">
-                <Label htmlFor="data" className="text-xs font-semibold">
-                  Data
-                </Label>
-                <Input
-                  id="data"
-                  type="date"
-                  value={dataLanc}
-                  onChange={(e) => setDataLanc(e.target.value)}
-                  className="text-xs"
-                />
-              </div>
-            </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <Label htmlFor="valor" className="text-xs font-semibold">
+                      Valor (R$) <span className="text-destructive">*</span>
+                    </Label>
+                    <Input
+                      id="valor"
+                      type="text"
+                      inputMode="decimal"
+                      maxLength={14}
+                      value={valorStr}
+                      onChange={(e) => setValorStr(e.target.value)}
+                      placeholder="0,00"
+                      className="text-xs font-bold"
+                    />
+                  </div>
 
-            <div className="space-y-1">
-              <Label htmlFor="categoria" className="text-xs font-semibold">
-                Categoria
-              </Label>
-              <Input
-                id="categoria"
-                value={cat}
-                onChange={(e) => setCat(e.target.value)}
-                placeholder="ex: Combustíveis e Lubrificantes"
-                className="text-xs"
-              />
-            </div>
+                  <div className="space-y-1">
+                    <Label htmlFor="data" className="text-xs font-semibold">
+                      Data
+                    </Label>
+                    <Input
+                      id="data"
+                      type="date"
+                      value={dataLanc}
+                      onChange={(e) => setDataLanc(e.target.value)}
+                      className="text-xs"
+                    />
+                  </div>
+                </div>
+              </TabsContent>
 
-            <div className="space-y-1">
-              <Label htmlFor="conta" className="text-xs font-semibold">
-                Conta Bancária
-              </Label>
-              <Select value={contaId} onValueChange={setContaId}>
-                <SelectTrigger id="conta" className="text-xs">
-                  <SelectValue placeholder="Selecione a conta" />
-                </SelectTrigger>
-                <SelectContent>
-                  {activeCompany.contasBancarias.map((cb) => (
-                    <SelectItem key={cb.id} value={cb.id}>
-                      {cb.banco} ({formatCurrency(cb.saldo)})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+              <TabsContent value="classificacao" className="space-y-3 pt-3 mt-0">
+                <div className="space-y-1">
+                  <Label htmlFor="categoria" className="text-xs font-semibold">
+                    Categoria
+                  </Label>
+                  <Input
+                    id="categoria"
+                    value={cat}
+                    maxLength={60}
+                    onChange={(e) => setCat(e.target.value)}
+                    placeholder="ex: Combustíveis e Lubrificantes"
+                    className="text-xs"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <Label htmlFor="conta" className="text-xs font-semibold">
+                    Conta Bancária
+                  </Label>
+                  <Select value={contaId} onValueChange={setContaId}>
+                    <SelectTrigger id="conta" className="text-xs">
+                      <SelectValue placeholder="Selecione a conta" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {activeCompany.contasBancarias.map((cb) => (
+                        <SelectItem key={cb.id} value={cb.id}>
+                          {cb.banco} ({formatCurrency(cb.saldo)})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+              </TabsContent>
+            </Tabs>
 
             <DialogFooter className="gap-2 pt-2">
               <Button

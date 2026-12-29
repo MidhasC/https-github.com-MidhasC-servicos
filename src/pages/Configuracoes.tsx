@@ -77,11 +77,21 @@ export default function Configuracoes() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="space-y-1">
                 <Label className="font-semibold">Razão Social</Label>
-                <Input defaultValue={activeCompany.razaoSocial} className="text-xs" />
+                <Input
+                  defaultValue={activeCompany.razaoSocial}
+                  maxLength={120}
+                  autoComplete="organization"
+                  className="text-xs"
+                />
               </div>
               <div className="space-y-1">
                 <Label className="font-semibold">Nome Fantasia</Label>
-                <Input defaultValue={activeCompany.nome} className="text-xs" />
+                <Input
+                  defaultValue={activeCompany.nome}
+                  maxLength={80}
+                  autoComplete="organization"
+                  className="text-xs"
+                />
               </div>
               <div className="space-y-1">
                 <Label className="font-semibold">CNPJ</Label>
@@ -89,7 +99,7 @@ export default function Configuracoes() {
               </div>
               <div className="space-y-1">
                 <Label className="font-semibold">Localização / Cidade</Label>
-                <Input defaultValue={activeCompany.cidadeUf} className="text-xs" />
+                <Input defaultValue={activeCompany.cidadeUf} maxLength={60} className="text-xs" />
               </div>
             </div>
 
